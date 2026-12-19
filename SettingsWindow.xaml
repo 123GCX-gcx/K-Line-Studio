@@ -1,0 +1,103 @@
+<Window x:Class="KLineStudio.Dialogs.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置 · K线绘制图"
+        Width="580" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource BgWindow}" Foreground="{StaticResource TextPrimary}"
+        FontFamily="Microsoft YaHei UI, Segoe UI" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <Border Padding="26,22,26,22">
+        <StackPanel>
+            <!-- 标题 -->
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="42" Height="42" CornerRadius="11" Background="#172B48" BorderBrush="#2E4C77" BorderThickness="1">
+                    <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#8FBAFF"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="设置" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                    <TextBlock Text="自动存档时机与内置示例管理" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 自动存档 -->
+            <Border Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="1" CornerRadius="10" Padding="16,14">
+                <StackPanel>
+                    <CheckBox x:Name="AutoSaveCheck" Style="{StaticResource DarkCheckBox}" Content="启用自动存档"
+                              FontSize="13.5" FontWeight="SemiBold" Click="AutoSaveCheck_Click"/>
+                    <TextBlock Margin="25,6,0,0" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="18"
+                               Text="每一次存档都会覆盖同一个 autosave.json（只保留最新一份）。下次启动自动恢复上次的数据集、当前周期、均线、MACD 与所选标的。"/>
+
+                    <StackPanel x:Name="SchedulePanel" Orientation="Horizontal" Margin="25,14,0,0">
+                        <TextBlock Text="存档时机" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ScheduleCombo" Width="236" Margin="10,0,0,0" Style="{StaticResource DarkCombo}"/>
+                        <TextBlock Text="选择什么时候自动存档一次" FontSize="11" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <Border Height="1" Background="#1B2839" Margin="25,14,25,12"/>
+
+                    <Grid Margin="25,0,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="66"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="最近存档" FontSize="11.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="LastSaveText" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimary}" FontFamily="Bahnschrift, Microsoft YaHei UI" VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="存档位置" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,7,0,0" VerticalAlignment="Top"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="PathText" FontSize="11" Foreground="{StaticResource TextSecondary}"
+                                   FontFamily="Bahnschrift, Microsoft YaHei UI" TextWrapping="Wrap" Margin="0,7,0,0" LineHeight="16"/>
+
+                        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button x:Name="SaveNowBtn" Content="立即存档" Style="{StaticResource BtnSecondary}" Height="30" Padding="13,0"
+                                    FontSize="11.5" Click="SaveNowBtn_Click" ToolTip="立即覆盖写入一次自动存档"/>
+                            <TextBlock x:Name="SaveInfoText" FontSize="11" Foreground="{StaticResource DownBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Margin="25,12,0,0" FontSize="11" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" LineHeight="17"
+                               Text="· 开启后，正常退出时还会额外存档一次。&#x0a;· 关闭自动存档会清除已有存档文件，下次启动不再恢复。"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 内置示例恢复 -->
+            <Border Margin="0,12,0,0" Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="1" CornerRadius="10" Padding="16,13">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                        <TextBlock Text="内置示例" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock Margin="0,4,0,0" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="17"
+                                   Text="一键补回被删除的内置示例；不会删除或覆盖你自行添加的联网行情、CSV 与模拟数据。"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" x:Name="RestoreDemosBtn" Content="恢复全部内置示例" Style="{StaticResource BtnSecondary}"
+                            Height="32" Padding="12,0" FontSize="12" VerticalAlignment="Center" Click="RestoreDemosBtn_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- 底部按钮 -->
+            <Grid Margin="0,18,0,0">
+                <TextBlock Text="设置保存在 %LocalAppData%\KLineStudio" FontSize="10.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="取消" Style="{StaticResource BtnSecondary}" Width="86" IsCancel="True"/>
+                    <Button x:Name="SaveBtn" Content="保存设置" Style="{StaticResource BtnAccent}" Width="112" Margin="10,0,0,0"
+                            Click="SaveBtn_Click" IsDefault="True"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

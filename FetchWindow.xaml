@@ -1,0 +1,120 @@
+<Window x:Class="KLineStudio.Dialogs.FetchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="联网行情 · K线绘制图"
+        Width="600" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource BgWindow}" Foreground="{StaticResource TextPrimary}"
+        FontFamily="Microsoft YaHei UI, Segoe UI" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <Window.Resources>
+        <Style x:Key="ChoiceRadio" TargetType="{x:Type RadioButton}">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type RadioButton}">
+                        <Border x:Name="Bd" Background="#0F1928" BorderBrush="#273A54" BorderThickness="1" CornerRadius="7" Padding="13,6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3E5C88"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#223C68"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#4F8CFF"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Padding="26,22,26,22">
+        <StackPanel>
+            <!-- 标题 -->
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="42" Height="42" CornerRadius="11" Background="#172B48" BorderBrush="#2E4C77" BorderThickness="1">
+                    <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="19" Foreground="#8FBAFF"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="联网行情" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                    <TextBlock Text="输入证券代码，获取最近 420 个交易日日 K；周 / 月线由本地自动聚合"
+                               FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 代码输入 -->
+            <TextBlock Text="证券代码 / 美股代码" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+            <TextBox x:Name="CodeBox" Style="{StaticResource DarkTextBox}" Height="42" FontSize="15"
+                     FontFamily="Bahnschrift, Microsoft YaHei UI" Padding="12,0" MaxLength="14"
+                     KeyDown="CodeBox_KeyDown" TextChanged="CodeBox_TextChanged"/>
+            <TextBlock FontSize="10.5" Foreground="{StaticResource TextMuted}" Margin="0,6,0,0" TextWrapping="Wrap"
+                       Text="A 股 6 位代码（如 600519）· 港股 5 位代码（如 00700）· 美股代码（如 AAPL）· 指数加前缀（sh000001 / sz399001 / sz399006）"/>
+
+            <!-- 快捷标的 -->
+            <TextBlock Text="快捷标的（点击后立即获取）" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,16,0,8"/>
+            <WrapPanel x:Name="ChipsPanel">
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="上证指数  sh000001" Tag="sh000001" Click="Chip_Click"/>
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="贵州茅台  600519" Tag="600519" Click="Chip_Click"/>
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="宁德时代  300750" Tag="300750" Click="Chip_Click"/>
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="比亚迪  002594" Tag="002594" Click="Chip_Click"/>
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="招商银行  600036" Tag="600036" Click="Chip_Click"/>
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="腾讯控股  00700" Tag="00700" Click="Chip_Click"/>
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="苹果  AAPL" Tag="AAPL" Click="Chip_Click"/>
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="英伟达  NVDA" Tag="NVDA" Click="Chip_Click"/>
+                <Button Style="{StaticResource BtnSecondary}" Height="29" Padding="10,0" FontSize="11.5" Margin="0,0,7,7"
+                        Content="特斯拉  TSLA" Tag="TSLA" Click="Chip_Click"/>
+            </WrapPanel>
+
+            <!-- 复权方式 -->
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <TextBlock Text="复权方式" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <RadioButton x:Name="FrontRadio" Content="前复权" GroupName="Adjust" IsChecked="True" Style="{StaticResource ChoiceRadio}"/>
+                <RadioButton x:Name="BackRadio" Content="后复权" GroupName="Adjust" Style="{StaticResource ChoiceRadio}" Margin="8,0,0,0"/>
+                <RadioButton x:Name="NoneRadio" Content="不复权" GroupName="Adjust" Style="{StaticResource ChoiceRadio}" Margin="8,0,0,0"/>
+                <TextBlock Text="前复权更适合观察连续走势" FontSize="10.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            </StackPanel>
+
+            <!-- 状态提示 -->
+            <Border x:Name="ErrorBox" Visibility="Collapsed" Margin="0,14,0,0" Background="#2B1B23" BorderBrush="#7E3E4D" BorderThickness="1" CornerRadius="8" Padding="12,9">
+                <TextBlock x:Name="ErrorText" Foreground="#FFB4C0" FontSize="12" TextWrapping="Wrap"/>
+            </Border>
+            <StackPanel x:Name="LoadingPanel" Orientation="Horizontal" Visibility="Collapsed" Margin="0,14,0,0">
+                <Ellipse Width="7" Height="7" Fill="#5B95FF" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock x:Name="LoadingText" Text="正在连接行情服务器并解析数据…" FontSize="12" Foreground="#9FC4FF" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- 底部按钮 -->
+            <Grid Margin="0,18,0,0">
+                <TextBlock Text="数据来源：腾讯行情公开接口 · 仅供图表绘制参考" FontSize="10.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CancelBtn" Content="取消" Style="{StaticResource BtnSecondary}" Width="86" IsCancel="True"/>
+                    <Button x:Name="FetchButton" Content="获取行情" Style="{StaticResource BtnAccent}" Width="118" Margin="10,0,0,0"
+                            Click="FetchButton_Click" IsDefault="True"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
